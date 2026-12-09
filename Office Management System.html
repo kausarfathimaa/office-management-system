@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deskwise – Office Management System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FF;--surface:#fff;--ink:#26324B;--muted:#74809A;--line:#E4E8F5;--brand:#6757D9;--brand-ink:#fff;--warn:#D58A24;--ok:#159B72;--bad:#E05268;--chip:#EFEDFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1623;--surface:#18212F;--ink:#E8ECF3;--muted:#98A3B5;--line:#2A3547;--brand:#4DB6AC;--brand-ink:#08201F;--warn:#F0A25C;--ok:#5CCB8A;--bad:#F2877F;--chip:#1E2E33}}
+:root[data-theme="dark"]{--bg:#0F1623;--surface:#18212F;--ink:#E8ECF3;--muted:#98A3B5;--line:#2A3547;--brand:#4DB6AC;--brand-ink:#08201F;--warn:#F0A25C;--ok:#5CCB8A;--bad:#F2877F;--chip:#1E2E33}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+nav{background:linear-gradient(180deg,#28245E 0%,#4336A8 55%,#5C4BD6 100%);color:#fff;border-right:0;padding:22px 14px;position:sticky;top:0;height:100vh}
+
+.logo{font-weight:700;font-size:21px;padding:0 10px 28px;letter-spacing:-.01em;color:#fff}.logo:before{content:"🏢";margin-right:9px}
+nav button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#D9D6FF;padding:12px 13px;border-radius:10px;font:inherit;cursor:pointer;margin-bottom:5px;transition:.2s}
+nav button:hover{background:rgba(255,255,255,.13);color:#fff;transform:translateX(2px)}
+nav button.on{background:#fff;color:#4035A0;font-weight:700;box-shadow:0 5px 16px rgba(15,10,70,.18)}
+main{padding:28px 32px;max-width:1100px;width:100%}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat{background:linear-gradient(135deg,#fff 0%,#F0F1FF 100%);border:1px solid var(--line);border-left:5px solid #7567E8;border-radius:15px;padding:17px 18px;box-shadow:0 5px 18px rgba(49,43,120,.06)}.stat:nth-child(2){border-left-color:#20B486;background:linear-gradient(135deg,#fff,#E9FBF5)}.stat:nth-child(3){border-left-color:#F0A43A;background:linear-gradient(135deg,#fff,#FFF5E6)}.stat:nth-child(4){border-left-color:#E66B83;background:linear-gradient(135deg,#fff,#FFF0F3)}
+.stat b{display:block;font-size:28px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:18px;box-shadow:0 5px 18px rgba(49,43,120,.045)}
+h2{font-size:16px;margin:0 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0;flex:1 1 140px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.btn{background:linear-gradient(135deg,#6757D9,#8878F2);color:var(--brand-ink);border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 10px rgba(103,87,217,.18);transition:.2s}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);padding:5px 10px;font-weight:500;font-size:13px}
+.btn.sm{padding:5px 10px;font-size:13px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:13px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--chip);color:var(--brand)}
+.chip.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}.chip.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}.chip.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{background:#FFF9ED;border:1px solid #F5E5C7;border-top:4px solid #F0A43A;border-radius:14px;padding:13px;min-height:120px}.col:nth-child(2){background:#F0F4FF;border-color:#DFE6FF;border-top-color:#6C8AE8}.col:nth-child(3){background:#ECFBF5;border-color:#D5F3E6;border-top-color:#20B486}
+.col h3{margin:0 0 10px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:9px;box-shadow:0 2px 7px rgba(30,40,90,.04)}
+.card p{margin:0 0 6px;font-weight:500}.card small{color:var(--muted);display:block;margin-bottom:8px}
+.empty{color:var(--muted);padding:6px 0}
+.hidden{display:none}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#28245E,#6757D9 60%,#8B7CF6)}
+.login-card{width:min(440px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 20px 60px rgba(20,15,80,.28);color:#26324B}
+.login-logo{font-size:34px;text-align:center;margin-bottom:8px}.login-card h1{text-align:center;color:#352B8C;font-size:27px}.login-card .sub{text-align:center;margin-bottom:22px}.login-card label{display:block;font-weight:700;margin:12px 0 6px}.login-card input{width:100%;padding:13px;background:#F4F3FF;border:1px solid #DCD7FF;border-radius:9px;color:#26324B;font:inherit}.login-card .btn{width:100%;margin-top:16px;padding:12px}.login-note{font-size:12px;color:#74809A;text-align:center;margin-top:16px}
+.accountbar{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:14px;color:var(--muted);font-size:13px}.accountbar strong{color:var(--ink)}
+
+@media (max-width:760px){
+.app{grid-template-columns:1fr}
+nav{position:sticky;height:auto;display:flex;gap:4px;overflow-x:auto;padding:10px;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{display:none}nav button{width:auto;white-space:nowrap;margin:0}
+main{padding:18px 14px}.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="loginScreen">
+ <div class="login-card">
+  <div class="login-logo">🏢</div>
+  <h1>Welcome to Deskwise</h1>
+  <p class="sub">Sign in using your employee name</p>
+  <label for="loginName">Enter your name</label>
+  <input id="loginName" type="text" placeholder="Type any name" autocomplete="name" onkeydown="if(event.key==='Enter')loginUser()">
+  <button class="btn" onclick="loginUser()"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+  <p class="login-note">Anyone can type their own name to enter. No pre-added employee name is required.</p>
+ </div>
+</section>
+<div class="app hidden" id="appShell">
+<nav id="nav">
+<div class="logo">Deskwise</div>
+<button data-v="overview" class="on"><i class="fa-solid fa-chart-pie"></i>&nbsp; Dashboard</button>
+<button data-v="employees"><i class="fa-solid fa-users"></i>&nbsp; Employee Management</button>
+<button data-v="departments"><i class="fa-solid fa-building"></i>&nbsp; Department Management</button>
+<button data-v="tasks"><i class="fa-solid fa-list-check"></i>&nbsp; Task Management</button>
+<button data-v="attendance"><i class="fa-solid fa-calendar-check"></i>&nbsp; Attendance</button>
+<button data-v="leave"><i class="fa-solid fa-calendar-minus"></i>&nbsp; Leave Management</button>
+<button data-v="payroll"><i class="fa-solid fa-wallet"></i>&nbsp; Salary &amp; Payroll</button>
+<button data-v="announcements"><i class="fa-solid fa-bullhorn"></i>&nbsp; Announcements</button>
+<button data-v="meetings"><i class="fa-solid fa-handshake"></i>&nbsp; Meetings</button>
+<button data-v="assets"><i class="fa-solid fa-laptop"></i>&nbsp; Office Assets</button>
+<button data-v="reports"><i class="fa-solid fa-chart-column"></i>&nbsp; Reports</button>
+<button data-v="settings"><i class="fa-solid fa-gear"></i>&nbsp; Settings</button>
+<button data-v="profile"><i class="fa-solid fa-user-circle"></i>&nbsp; Admin Profile</button>
+<button data-v="contact"><i class="fa-solid fa-phone"></i>&nbsp; Contact Us</button>
+</nav>
+<main id="main"></main>
+</div>
+<script>
+var KEY="deskwise-v1",today=new Date().toISOString().slice(0,10);
+var seed={emps:[{id:1,name:"Asha Verma",role:"Office Manager",dept:"Admin",email:"asha@example.com"},{id:2,name:"Rahul Mehta",role:"Accountant",dept:"Finance",email:"rahul@example.com"},{id:3,name:"Sara Khan",role:"HR Executive",dept:"HR",email:"sara@example.com"},{id:4,name:"Dev Patel",role:"IT Support",dept:"IT",email:"dev@example.com"}],
+tasks:[{id:1,title:"Renew internet contract",who:4,st:0,due:"2026-11-25"},{id:2,title:"Prepare monthly payroll",who:2,st:1,due:"2026-11-28"},{id:3,title:"Order office stationery",who:1,st:2,due:"2026-11-15"}],
+att:{},leave:[{id:1,who:3,from:"2026-12-02",to:"2026-12-04",why:"Family event",st:"Pending"}],
+ departments:[{id:1,name:"Administration",head:"Asha Verma",count:1},{id:2,name:"Finance",head:"Rahul Mehta",count:1},{id:3,name:"Human Resources",head:"Sara Khan",count:1},{id:4,name:"Information Technology",head:"Dev Patel",count:1}],
+ payroll:[],announcements:[{id:1,title:"Welcome to Deskwise",detail:"Use this portal to manage office activities."}],meetings:[],assets:[],messages:[],profile:{name:"Office Admin",email:"admin@deskwise.com",role:"Administrator"},nid:10};
+var S=load(),view="overview",currentUser=null;
+function load(){try{var r=localStorage.getItem(KEY);if(r){var x=JSON.parse(r);Object.keys(seed).forEach(function(k){if(x[k]===undefined)x[k]=JSON.parse(JSON.stringify(seed[k]))});return x}}catch(e){}return JSON.parse(JSON.stringify(seed))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function nm(id){var e=S.emps.filter(function(x){return x.id==id})[0];return e?e.name:"Unassigned"}
+function opts(){return S.emps.map(function(e){return'<option value="'+e.id+'">'+esc(e.name)+'</option>'}).join("")}
+function att(id){return (S.att[today]||{})[id]||{}}
+function fmt(t){return t?new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"–"}
+var STN=["To do","In progress","Done"];
+function render(){
+var m=document.getElementById("main"),h="";
+h+='<div class="accountbar"><span>Logged in as <strong>'+(currentUser?esc(currentUser.name):"Administrator")+'</strong></span><button class="btn ghost" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button></div>';
+if(view=="overview"){
+var present=S.emps.filter(function(e){return att(e.id).in}).length,open=S.tasks.filter(function(t){return t.st<2}).length,pend=S.leave.filter(function(l){return l.st=="Pending"}).length;
+h='<h1>Welcome, '+(currentUser?esc(currentUser.name):'Admin')+' 👋</h1><p class="sub">Office overview · '+new Date().toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</p><div class="stats"><div class="stat"><span><i class="fa-solid fa-users" style="color:#6757D9"></i> Employees</span><b>'+S.emps.length+'</b></div><div class="stat"><span><i class="fa-solid fa-user-check" style="color:#159B72"></i> Checked in today</span><b>'+present+'/'+S.emps.length+'</b></div><div class="stat"><span><i class="fa-solid fa-list-check" style="color:#D58A24"></i> Open tasks</span><b>'+open+'</b></div><div class="stat"><span><i class="fa-solid fa-calendar-minus" style="color:#E05268"></i> Leave requests waiting</span><b>'+pend+'</b></div></div>';
+h+='<div class="panel"><h2><i class="fa-solid fa-clock" style="color:#F0A43A"></i> Tasks due soonest</h2>'+(S.tasks.filter(function(t){return t.st<2}).sort(function(a,b){return a.due>b.due?1:-1}).slice(0,5).map(function(t){return'<div class="row" style="margin:0;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:3 1 200px">'+esc(t.title)+'</span><span style="flex:1 1 100px;color:var(--muted)">'+esc(nm(t.who))+'</span><span class="chip warn">'+t.due+'</span></div>'}).join("")||'<p class="empty">No open tasks. Add one in Tasks.</p>')+'</div>';
+}
+if(view=="employees"){
+h='<h1>Employees</h1><p class="sub">Keep your team directory in one place.</p><div class="panel"><h2><i class="fa-solid fa-user-plus" style="color:#6757D9"></i> Add employee</h2><div class="row"><input id="en" placeholder="Full name"><input id="er" placeholder="Role"><input id="ed" placeholder="Department"><input id="ee" type="email" placeholder="Email"><button class="btn" onclick="addEmp()"><i class="fa-solid fa-plus"></i> Add employee</button></div></div><div class="panel"><div class="row"><input id="q" placeholder="Search by name, role or department" oninput="filt()"></div><div class="tbl"><table><thead><tr><th>Name</th><th>Role</th><th>Department</th><th>Email</th><th></th></tr></thead><tbody id="eb"></tbody></table></div></div>';
+}
+if(view=="tasks"){
+h='<h1>Tasks</h1><p class="sub">Assign work and move it forward.</p><div class="panel"><h2><i class="fa-solid fa-circle-plus" style="color:#6757D9"></i> New task</h2><div class="row"><input id="tt" placeholder="Task title"><select id="tw">'+opts()+'</select><input id="td" type="date" value="'+today+'"><button class="btn" onclick="addTask()"><i class="fa-solid fa-plus"></i> Add task</button></div></div><div class="cols">';
+for(var s=0;s<3;s++){h+='<div class="col"><h3>'+STN[s]+'</h3>'+(S.tasks.filter(function(t){return t.st==s && (!currentUser || currentUser.role==="Administrator" || t.who==currentUser.id)}).map(function(t){return'<div class="card"><p>'+esc(t.title)+'</p><small>'+esc(nm(t.who))+' · due '+t.due+'</small>'+(t.st<2?'<button class="btn sm" onclick="mv('+t.id+')">'+(t.st==0?"Start":"Mark done")+'</button> ':'')+'<button class="btn ghost" onclick="delTask('+t.id+')">Remove</button></div>'}).join("")||'<p class="empty">Nothing here.</p>')+'</div>'}
+h+='</div>';
+}
+if(view=="attendance"){
+h='<h1>Attendance</h1><p class="sub">Check people in and out for today.</p><div class="panel tbl"><table><thead><tr><th>Employee</th><th>In</th><th>Out</th><th>Status</th><th></th></tr></thead><tbody>'+S.emps.map(function(e){var a=att(e.id);return'<tr><td>'+esc(e.name)+'</td><td>'+fmt(a.in)+'</td><td>'+fmt(a.out)+'</td><td>'+(a.out?'<span class="chip">Left</span>':a.in?'<span class="chip ok">Present</span>':'<span class="chip bad">Not in</span>')+'</td><td>'+(a.out?'':'<button class="btn sm" onclick="clk('+e.id+')">'+(a.in?"Check out":"Check in")+'</button>')+'</td></tr>'}).join("")+'</tbody></table>'+(S.emps.length?'':'<p class="empty">Add employees first.</p>')+'</div>';
+}
+if(view=="leave"){
+h='<h1>Leave requests</h1><p class="sub">Request time off and approve it.</p><div class="panel"><h2><i class="fa-solid fa-calendar-plus" style="color:#6757D9"></i> New request</h2><div class="row"><select id="lw">'+opts()+'</select><input id="lf" type="date" value="'+today+'"><input id="lt" type="date" value="'+today+'"><input id="ly" placeholder="Reason"><button class="btn" onclick="addLeave()"><i class="fa-solid fa-paper-plane"></i> Submit request</button></div></div><div class="panel tbl"><table><thead><tr><th>Employee</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>'+S.leave.map(function(l){return'<tr><td>'+esc(nm(l.who))+'</td><td>'+l.from+'</td><td>'+l.to+'</td><td>'+esc(l.why)+'</td><td><span class="chip '+(l.st=="Approved"?"ok":l.st=="Rejected"?"bad":"warn")+'">'+l.st+'</span></td><td>'+(l.st=="Pending"?'<button class="btn sm" onclick="dec('+l.id+',\'Approved\')"><i class="fa-solid fa-check"></i> Approve</button> <button class="btn ghost" onclick="dec('+l.id+',\'Rejected\')"><i class="fa-solid fa-xmark"></i> Reject</button>':'')+'</td></tr>'}).join("")+'</tbody></table>'+(S.leave.length?'':'<p class="empty">No requests yet.</p>')+'</div>';
+}
+if(view=="departments"){
+h='<h1><i class="fa-solid fa-building" style="color:#6757D9"></i> Department Management</h1><p class="sub">Organise teams and department heads.</p><div class="panel"><h2>Add department</h2><div class="row"><input id="xname" placeholder="Department name"><input id="xhead" placeholder="Department head"><input id="xcount" type="number" min="0" placeholder="Number of staff"><button class="btn" onclick="addExtra(\'departments\',[\'name\',\'head\',\'count\'])"><i class="fa fa-plus"></i> Add department</button></div></div>'+extraTable('departments',['name','head','count'],['Department','Department head','Staff count'])}
+if(view=="payroll"){
+h='<h1><i class="fa-solid fa-wallet" style="color:#159B72"></i> Salary &amp; Payroll</h1><p class="sub">Record employee salary payments.</p><div class="panel"><h2>Add payroll record</h2><div class="row"><select id="xemployee">'+opts()+'</select><input id="xamount" type="number" min="0" placeholder="Salary amount (₹)"><input id="xmonth" type="month"><select id="xstatus"><option>Pending</option><option>Paid</option></select><button class="btn" onclick="addPayroll()">Save payroll</button></div></div>'+extraTable('payroll',['employee','amount','month','status'],['Employee','Salary (₹)','Month','Status'])}
+if(view=="announcements"){
+h='<h1><i class="fa-solid fa-bullhorn" style="color:#D58A24"></i> Announcements</h1><p class="sub">Share important office news with your team.</p><div class="panel"><h2>Post announcement</h2><div class="row"><input id="xtitle" placeholder="Announcement title"><input id="xdetail" placeholder="Write announcement"><button class="btn" onclick="addExtra(\'announcements\',[\'title\',\'detail\'])">Post announcement</button></div></div>'+extraTable('announcements',['title','detail'],['Title','Message'])}
+if(view=="meetings"){
+h='<h1><i class="fa-solid fa-handshake" style="color:#6C8AE8"></i> Meetings</h1><p class="sub">Schedule and track office meetings.</p><div class="panel"><h2>Schedule meeting</h2><div class="row"><input id="xtitle" placeholder="Meeting title"><input id="xdate" type="date"><input id="xtime" type="time"><input id="xplace" placeholder="Room / Meeting link"><button class="btn" onclick="addExtra(\'meetings\',[\'title\',\'date\',\'time\',\'place\'])">Add meeting</button></div></div>'+extraTable('meetings',['title','date','time','place'],['Meeting','Date','Time','Location'])}
+if(view=="assets"){
+h='<h1><i class="fa-solid fa-laptop" style="color:#6757D9"></i> Office Assets</h1><p class="sub">Keep a simple inventory of office equipment.</p><div class="panel"><h2>Add office asset</h2><div class="row"><input id="xname" placeholder="Asset name"><input id="xdetail" placeholder="Asset ID / serial number"><input id="xhead" placeholder="Assigned to"><select id="xstatus"><option>Available</option><option>Assigned</option><option>Needs repair</option></select><button class="btn" onclick="addExtra(\'assets\',[\'name\',\'detail\',\'head\',\'status\'])">Add asset</button></div></div>'+extraTable('assets',['name','detail','head','status'],['Asset','Asset ID','Assigned to','Status'])}
+if(view=="reports"){
+h='<h1><i class="fa-solid fa-chart-column" style="color:#6757D9"></i> Reports</h1><p class="sub">Quick summary of your office records.</p><div class="stats"><div class="stat"><span>Employees</span><b>'+S.emps.length+'</b></div><div class="stat"><span>Departments</span><b>'+S.departments.length+'</b></div><div class="stat"><span>Total tasks</span><b>'+S.tasks.length+'</b></div><div class="stat"><span>Leave requests</span><b>'+S.leave.length+'</b></div></div><div class="panel"><h2>Task summary</h2><p>To do: <b>'+S.tasks.filter(function(t){return t.st===0}).length+'</b> &nbsp; In progress: <b>'+S.tasks.filter(function(t){return t.st===1}).length+'</b> &nbsp; Completed: <b>'+S.tasks.filter(function(t){return t.st===2}).length+'</b></p><h2>Leave summary</h2><p>Pending: <b>'+S.leave.filter(function(l){return l.st==="Pending"}).length+'</b> &nbsp; Approved: <b>'+S.leave.filter(function(l){return l.st==="Approved"}).length+'</b> &nbsp; Rejected: <b>'+S.leave.filter(function(l){return l.st==="Rejected"}).length+'</b></p><button class="btn" onclick="window.print()"><i class="fa fa-print"></i> Print report</button></div>'}
+if(view=="settings"){
+h='<h1><i class="fa-solid fa-gear" style="color:#6757D9"></i> Settings</h1><p class="sub">Manage your website preferences.</p><div class="panel"><h2>Appearance</h2><p>Choose a display theme for Deskwise.</p><button class="btn" onclick="document.documentElement.setAttribute(\'data-theme\',\'light\')">Light theme</button> <button class="btn" onclick="document.documentElement.setAttribute(\'data-theme\',\'dark\')">Dark theme</button></div><div class="panel"><h2>Data</h2><p>Your records are saved in this browser using local storage.</p><button class="btn ghost" onclick="if(confirm(\'Reset all Deskwise data to sample data?\')){localStorage.removeItem(KEY);S=JSON.parse(JSON.stringify(seed));render()}">Reset sample data</button></div>'}
+if(view=="profile"){
+h='<h1><i class="fa-solid fa-user-circle" style="color:#6757D9"></i> Admin Profile</h1><p class="sub">Update the administrator details shown in this portal.</p><div class="panel"><h2>Profile details</h2><div class="row"><input id="pname" placeholder="Admin name" value="'+esc(S.profile.name)+'"><input id="pemail" type="email" placeholder="Email" value="'+esc(S.profile.email)+'"><input id="prole" placeholder="Role" value="'+esc(S.profile.role)+'"><button class="btn" onclick="saveProfile()">Save profile</button></div></div>'}
+if(view=="contact"){
+h='<h1><i class="fa-solid fa-phone" style="color:#159B72"></i> Contact Us</h1><p class="sub">Send a message to the office administration team.</p><div class="panel"><h2>Contact form</h2><div class="row"><input id="cname" placeholder="Your name"><input id="cemail" type="email" placeholder="Your email"><input id="csubject" placeholder="Subject"><input id="cmessage" placeholder="Message"><button class="btn" onclick="sendMessage()"><i class="fa fa-paper-plane"></i> Send message</button></div></div><div class="panel"><h2>Office contact</h2><p><i class="fa fa-envelope"></i> admin@deskwise.com</p><p><i class="fa fa-clock"></i> Monday – Friday, 9:00 AM – 5:00 PM</p></div>'}
+m.innerHTML=h;if(view=="employees")filt();
+}
+function extraTable(key,fields,labels){var a=S[key]||[];return '<div class="panel tbl"><table><thead><tr>'+labels.map(function(x){return '<th>'+x+'</th>'}).join('')+'<th>Action</th></tr></thead><tbody>'+a.map(function(o){return '<tr>'+fields.map(function(f){var val=o[f]===undefined?'':o[f];if(f==='employee')val=nm(val);return '<td>'+esc(val)+'</td>'}).join('')+'<td><button class="btn ghost" onclick="removeExtra(\''+key+'\','+o.id+')">Remove</button></td></tr>'}).join('')+'</tbody></table>'+(a.length?'':'<p class="empty">No records added yet.</p>')+'</div>'}
+function addExtra(key,fields){var o={id:S.nid++};fields.forEach(function(f){var el=document.getElementById('x'+f);o[f]=el?el.value.trim():''});if(!o[fields[0]]){alert('Please enter '+fields[0]+'.');return}if(!S[key])S[key]=[];S[key].push(o);save();render()}
+function removeExtra(key,id){S[key]=S[key].filter(function(x){return x.id!==id});save();render()}
+function addPayroll(){var amount=Number(v('xamount'));if(!amount||amount<0){alert('Enter a valid salary amount.');return}S.payroll.push({id:S.nid++,employee:+v('xemployee'),amount:amount,month:v('xmonth'),status:v('xstatus')});save();render()}
+function saveProfile(){S.profile={name:v('pname'),email:v('pemail'),role:v('prole')};save();alert('Profile saved.');render()}
+function sendMessage(){if(!v('cname')||!v('cmessage')){alert('Please enter your name and message.');return}S.messages.push({id:S.nid++,name:v('cname'),email:v('cemail'),subject:v('csubject'),message:v('cmessage')});save();alert('Message saved in this browser.');render()}
+function filt(){var q=(document.getElementById("q")||{value:""}).value.toLowerCase(),b=document.getElementById("eb");
+var r=S.emps.filter(function(e){return(e.name+e.role+e.dept).toLowerCase().indexOf(q)>-1});
+b.innerHTML=r.map(function(e){return'<tr><td>'+esc(e.name)+'</td><td>'+esc(e.role)+'</td><td><span class="chip">'+esc(e.dept)+'</span></td><td>'+esc(e.email)+'</td><td><button class="btn ghost" onclick="delEmp('+e.id+')">Remove</button></td></tr>'}).join("")||'<tr><td colspan="5" class="empty">No employees match. Add one above.</td></tr>'}
+function v(i){return document.getElementById(i).value.trim()}
+function addEmp(){if(!v("en")){document.getElementById("en").focus();return}S.emps.push({id:S.nid++,name:v("en"),role:v("er")||"Staff",dept:v("ed")||"General",email:v("ee")});save();render()}
+function delEmp(id){S.emps=S.emps.filter(function(e){return e.id!=id});save();render()}
+function addTask(){if(!v("tt")){document.getElementById("tt").focus();return}S.tasks.push({id:S.nid++,title:v("tt"),who:+v("tw"),st:0,due:v("td")});save();render()}
+function mv(id){S.tasks.forEach(function(t){if(t.id==id)t.st++});save();render()}
+function delTask(id){S.tasks=S.tasks.filter(function(t){return t.id!=id});save();render()}
+function clk(id){S.att[today]=S.att[today]||{};var a=S.att[today][id]=S.att[today][id]||{};if(!a.in)a.in=Date.now();else a.out=Date.now();save();render()}
+function addLeave(){S.leave.push({id:S.nid++,who:+v("lw"),from:v("lf"),to:v("lt"),why:v("ly")||"Not given",st:"Pending"});save();render()}
+function dec(id,s){S.leave.forEach(function(l){if(l.id==id)l.st=s});save();render()}
+function loginUser(){var name=document.getElementById("loginName").value.trim();if(!name){alert('Please enter your name to login.');document.getElementById("loginName").focus();return}
+var matched=S.emps.filter(function(e){return e.name.toLowerCase()===name.toLowerCase()})[0];
+currentUser=matched?{id:matched.id,name:matched.name,role:matched.role,dept:matched.dept}:{id:null,name:name,role:"Guest"};
+document.getElementById('loginScreen').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');view='overview';document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v==='overview')});render()}
+function logoutUser(){currentUser=null;document.getElementById('appShell').classList.add('hidden');document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('loginName').value='';}
+document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;view=b.dataset.v;[].forEach.call(this.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});render()});
+
+</script>
+</body>
+</html>
